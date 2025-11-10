@@ -1,0 +1,98 @@
+body {
+  background: linear-gradient(135deg, #ffeaf4, #fff);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ====== BUKU ====== */
+.book {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  perspective: 2500px;
+}
+
+.paper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  transform-origin: left;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  border: 2px solid #ffc1d3;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(255, 182, 193, 0.2),
+              0 10px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.page img {
+  width: 80%;
+  border-radius: 10px;
+  margin: 15px 0;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+.back {
+  transform: rotateY(180deg);
+  background-color: #fffafc;
+}
+
+.flipped {
+  transform: rotateY(-180deg);
+}
+
+.controls {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  background-color: #ffb6c1;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff99b8;
+  transform: scale(1.05);
+}
+
+/* Tambahkan efek bayangan tengah buku */
+.book::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: radial-gradient(rgba(0, 0, 0, 0.2), transparent);
+  transform: translateX(-50%);
+  z-index: -1;
+}

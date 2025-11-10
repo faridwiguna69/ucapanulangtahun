@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucapan Ulang Tahun 🎉</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@600&display=swap");
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      background: url('bagroundultramen.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      height: 90vh;
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+      background-color: rgba(255, 255, 255, 0.5); /* Putih transparan */
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 100%;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      transition: all 1s ease;
+    }
+
+    .slide.active {
+      left: 0;
+      opacity: 1;
+    }
+
+    h1 {
+      font-family: "Dancing Script", cursive;
+      font-size: 2.4em;
+      color: #ff4fa3;
+      text-shadow: 1px 1px 4px white;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #444;
+      max-width: 600px;
+      line-height: 1.6;
+      margin: 10px 0 20px;
+    }
+
+    button {
+      background-color: #ff7fcf;
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+    }
+
+    button:hover {
+      background-color: #ff4fa3;
+      transform: scale(1.05);
+    }
+
+    .photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    }
+
+    /* Animasi hati kecil */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      transform: rotate(45deg);
+      animation: floatHearts 6s linear infinite;
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-700px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Layout khusus slide 6 */
+    .slide6 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      gap: 40px;
+      text-align: left;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+    #slide6 .content-6 {
+      display: flex;
+      justify-content: center; /* supaya posisi keseluruhan ke tengah */
+      align-items: center;
+      gap: 50px; /* jarak antara teks dan foto */
+      flex-wrap: wrap; /* biar tetap rapi di layar kecil */
+      text-align: left;
+    }
+    #slide6 .photo-6 img {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-left: 20px; /* dorong ke kanan */
+    }
+
+    .slide6 img {
+      width: 40%;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+    }
+
+    #slide6 .text-6 {
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 20px;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .slide6 h1 {
+      text-align: left;
+    }
+    
+
+    audio {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .slide6 {
+        flex-direction: column;
+        text-align: center;
+      }
+      .slide6 .text {
+        width: 90%;
+      }
+      .slide6 img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Slide 1 -->
+    <div class="slide active">
+    <h1 id="introText"></h1>
+    <p id="subText"></p>
+    <button id="startBtn" style="display:none;">Mulai</button>
+</div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <img src="ita.png" alt="Foto 1" class="photo" />
+      <h1>Selamat Ulang Tahun 🎂</h1>
+      <p>Hari ini hari kamu, jadi jangan mikirin apa pun dulu nikmatin aja.💕</p>
+      <button class="nextSlide">Lanjut ➡️</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <img src="ita2.png" alt="Foto 2" class="photo" />
+      <h1>Harapan Terbaik 🌸</h1>
+      <p>Semoga semua hal baik dateng pelan-pelan, tapi pasti.Kamu pantas dapetin banyak hal keren tahun ini. Jangan lupa tetap jadi diri sendiri ya,
+yang sederhana tapi selalu bikin suasana tenang.💐💕</p>
+      <button class="nextSlide">Lanjut ➡️</button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <img src="ita3.png" alt="Foto 3" class="photo" />
+      <h1>Jangan Lupa Bahagia 💫</h1>
+      <p>Kamu pantas mendapatkan kebahagiaan dan cinta yang tulus setiap harinya. Makasih udah jadi orang yang mau dengerin oliver cerita banyak. walaupun ceritanya agak absurd haha💐</p>
+      <button class="nextSlide">Lanjut ➡️</button>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <img src="ultrament2.jpg" alt="Foto 4" class="photo" />
+      <h1>Eh... Ada Sesuatu Nih 💌</h1>
+      <p>Selamat ulang tahun sekali lagi!
+Semoga kamu bahagia dengan cara kamu sendiri 💕 🤭</p>
+      <button id="secretBtn">Pesan Rahasia 💌</button>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide slide6">
+      <div class="text">
+        <h1>Pesan Rahasia 💖</h1>
+        <p>
+           jangan ngerasa sendiri ya. emang kadang dunia tuh sepi banget, dan orang bisa berubah kapan aja. tapi kamu nggak pernah benar-benar sendirian kok. kamu punya hati yang hangat, cuma kadang kamu simpen terlalu dalam. kamu kuat, bahkan pas kamu ngerasa udah nggak sanggup. kalo semuanya mulai terasa berat, istirahat bentar nggak apa-apa. nangis, diem, atau cerita juga gapapa asal jangan nyerah. kamu cukup. kamu berharga. dan kamu pantas bahagia. dunia emang nggak selalu lembut, tapi semoga kamu tetap punya alasan buat senyum 🌷
+        </p>
+        <button id="restartBtn">Kembali ke Awal 🔁</button>
+      </div>
+      <img src="ita4.png" alt="Foto 6" />
+    </div>
+
+    <!-- Musik -->
+    <audio id="bgMusic" src="Bima Tarore - Selamat Ulang Tahun (Official Music Video).mp3" loop></audio>
+  </div>
+
+  <script>
+    // Efek mengetik di slide pertama
+const introText = document.getElementById("introText");
+const subText = document.getElementById("subText");
+const startButton = document.getElementById("startBtn");
+
+const text1 = "HALO PUTRI BALI 💖";
+const text2 = "ADA UCAPAN ULANG TAHUN NIH DARI ULTRAMEN BANDUNG 🎉";
+
+let i = 0, j = 0;
+
+function typeText() {
+  if (i < text1.length) {
+    introText.innerHTML += text1.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  } else if (j < text2.length) {
+    subText.innerHTML += text2.charAt(j);
+    j++;
+    setTimeout(typeText, 60);
+  } else {
+    // Tampilkan tombol "Mulai" setelah teks selesai diketik
+    startButton.style.display = "inline-block";
+    startButton.classList.add("fade-in");
+  }
+}
+
+// Jalankan typing saat halaman dimuat
+window.addEventListener("load", typeText);
+
+    const slides = document.querySelectorAll(".slide");
+    const startBtn = document.getElementById("startBtn");
+    const secretBtn = document.getElementById("secretBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const nextBtns = document.querySelectorAll(".nextSlide");
+    const music = document.getElementById("bgMusic");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    startBtn.addEventListener("click", () => {
+      music.play();
+      currentSlide = 1;
+      showSlide(currentSlide);
+    });
+
+    nextBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSlide++;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        showSlide(currentSlide);
+      });
+    });
+
+    secretBtn.addEventListener("click", () => {
+      currentSlide = 5;
+      showSlide(currentSlide);
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentSlide = 0;
+      showSlide(currentSlide);
+    });
+
+    // Animasi hati melayang
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.backgroundColor =
+        Math.random() > 0.5 ? "#ff7fcf" : "#ffb6c1";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
